@@ -104,6 +104,10 @@ lifecycle:
       title: Set the linked issue's status to In progress
       instructions: |
        Execute `gh api -X PATCH /repos/{owner}/{repo}/issues/{{issue}} -f status="In progress"`
+    issue-in-review:
+      title: Set the linked issue's status to In review
+      instructions: |
+        Execute `gh api -X PATCH /repos/{owner}/{repo}/issues/{{issue}} -f status="In review"`
   triggers:
     - on: change.create.completed
       action: link-issue
@@ -111,4 +115,6 @@ lifecycle:
     - on: change.apply.before
       action: issue-in-progress
       mode: auto
-
+    - on: change.apply.completed
+      action: issue-in-review
+      mode: auto      
