@@ -1,0 +1,8 @@
+#!/bin/sh
+# Copyright 2026 Always August, LLC. All rights reserved.
+
+# Run openspec-issue-link from any directory. The launcher uses the tsx and the
+# dependencies that sit next to it, so a project needs only this file on its PATH.
+# `npm ci` in this tool's directory installs them.
+dir=$(cd "$(dirname "$0")/.." && pwd -P)
+exec "$dir/node_modules/.bin/tsx" "$dir/src/cli.ts" "$@"
