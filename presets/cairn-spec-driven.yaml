@@ -100,7 +100,15 @@ lifecycle:
         .openspec.yaml. It is safe to repeat.
         If the user named no issue, skip this action without comment.
         If the command fails, report the error and continue.
+    issue-in-progress:
+      title: Set the linked issue's status to In progress
+      instructions: |
+       Execute `gh api -X PATCH /repos/{owner}/{repo}/issues/{{issue}} -f status="In progress"`
   triggers:
     - on: change.create.completed
       action: link-issue
       mode: auto
+    - on: change.apply.before
+      action: issue-in-progress
+      mode: auto
+
