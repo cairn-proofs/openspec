@@ -25,7 +25,8 @@ context: |
    problem is better solved by eliminating the requirement or scenario.
   User time and tokens are constrained resources. Do not waste them on trivial matters. If you're
    inclined to qualify a matter as a nit, minor, small, or otherwise inconsequential, then either
-   justify raising it or drop the matter.
+   justify raising it or drop the matter. When the answer to a question is a simple fact that you
+   can obtain safely and efficiently with a tool, do that instead of asking.
 rules:
   specs:
     - >-
@@ -84,10 +85,6 @@ operations:
         requirement identifier that the change removes. A retired requirement covers its scenarios.
         A removed scenario of a requirement that stays needs its own entry. Add `replaced_by` when
         the requirement moves to another identifier. Then run the repository's identifier check.
-      - >-
-        Archive the change in the pull request that implements it, not in a separate pull request.
-        Keep the release tag and other steps that need the merge in the `## Workflow follow-up`
-        section of `tasks.md`.
 lifecycle:
   actions:
     link-issue:
@@ -117,4 +114,4 @@ lifecycle:
       mode: auto
     - on: change.apply.completed
       action: issue-in-review
-      mode: auto      
+      mode: auto
