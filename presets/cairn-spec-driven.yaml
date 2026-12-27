@@ -27,6 +27,9 @@ context: |
    inclined to qualify a matter as a nit, minor, small, or otherwise inconsequential, then either
    justify raising it or drop the matter. When the answer to a question is a simple fact that you
    can obtain safely and efficiently with a tool, do that instead of asking.
+  If `spec-ids` is not available, or a `spec-ids` command fails in a way that a change to the specs
+   does not fix, stop and report the error. Never choose an identifier or edit
+   `openspec/spec-ids.yaml` by hand.
 rules:
   specs:
     - >-
@@ -49,42 +52,34 @@ rules:
       duplication. Never copy normative content from one spec to another. In spec deltas, write
       links so that they resolve after archive.
     - >-
-      Each requirement heading and each scenario heading starts with an identifier, for example `###
+      Start each requirement heading and each scenario heading with its identifier, for example `###
       Requirement: ENC-001 Encrypt data at rest` and `#### Scenario: ENC-001.01 Missing key`. The
-      prefix is the prefix of the capability in `openspec/spec-ids.yaml`. The requirement number has
-      three digits. The scenario identifier is the requirement identifier, a `.` and a two-digit
-      number.
+      bracketed form, for example `[ENC-001]`, is also accepted.
     - >-
-      A new requirement takes the `next` number of the prefix of its capability in
-      `openspec/spec-ids.yaml`. A new capability gets a new prefix of two to five uppercase letters,
-      and its requirements start at 001. A new scenario takes the number after the highest live or
-      retired scenario of its requirement. Change the ledger only in the commit that syncs or
-      archives the change into the main specs.
+      Take the identifier of a new requirement from `spec-ids new <PREFIX>` and the identifier of a
+      new scenario from `spec-ids new <PREFIX-NNN>`. Before the first requirement of a new
+      capability, choose a prefix of two to five uppercase letters and run `spec-ids prefix add
+      <PREFIX> --capability <name>`.
     - >-
-      Never reuse an identifier. Cite a requirement as `[PREFIX-NNN]` and a scenario as
-      `[PREFIX-NNN.MM]`. The repository's identifier check verifies the identifier rules on the main
-      specs.
+      Cite a requirement as `[PREFIX-NNN]` and a scenario as `[PREFIX-NNN.MM]`.
     - >-
       The requirements of a spec are in reading order. Identifier order does not matter. A
       requirement, with its scenarios, cites only requirements above it in its spec file. A
       requirement uses a term only below the requirement that defines it. A rule that a later
       requirement makes an exception to states that the exception exists, and cites a requirement
-      above it for the condition. The repository's identifier check verifies the citations on the
-      main specs. A delta does not get this check, because its order is fixed at the sync. The sync
-      can move a requirement to meet the rule.
-    - >-
-      Scenarios in a requirement can't be renamed in place or removed. Such changes must be made
-      manually in a post-archive step.
+      above it for the condition. `spec-ids check` verifies the citations on the main specs. A
+      delta does not get this check, because its order is fixed at the sync. The sync can move a
+      requirement to meet the rule.
 operations:
   archive:
     guidance:
-      - >-
-        In the commit that syncs or archives a change into the main specs, update
-        `openspec/spec-ids.yaml`. Add the prefix of each new capability. Set `next` above each
-        requirement number that the change adds. Add a `retired` entry, with a reason, for each
-        requirement identifier that the change removes. A retired requirement covers its scenarios.
-        A removed scenario of a requirement that stays needs its own entry. Add `replaced_by` when
-        the requirement moves to another identifier. Then run the repository's identifier check.
+      - |-
+        In the commit that syncs or archives a change into the main specs, run these commands in
+        this order:
+        1. `spec-ids retire <ID> --reason <text> [--replaced-by <ID>]` for each removed requirement
+           and for each removed scenario of a requirement that stays.
+        2. `spec-ids sync`.
+        3. `spec-ids check`.
 lifecycle:
   actions:
     link-issue:
