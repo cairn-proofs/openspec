@@ -4,11 +4,9 @@ Shared [OpenSpec](https://github.com/Fission-AI/OpenSpec) setup for the cairn-pr
 
 1. `presets/cairn-spec-driven.yaml` is an OpenSpec preset. It holds the context, the spec rules,
    the archive guidance and the lifecycle action that the cairn-proofs projects share.
-2. `tools/openspec-issue-link` is a command-line tool that links a GitHub issue to the name of its
-   OpenSpec change. The preset's lifecycle action runs it.
 
-The files in `presets/` and `tools/` are copied here from a source repository. A change made only
-here can be overwritten by the next copy.
+The files in `presets/` are copied here from a source repository. A change made only here can be
+overwritten by the next copy.
 
 ## The preset
 
@@ -28,7 +26,8 @@ Read `presets/cairn-spec-driven.yaml` for the exact text.
 1. OpenSpec 2.4.0 or later. Older versions ignore preset links. Use this version locally and in CI.
 2. The `/asd-ste100` agent skill. The preset context tells the agent to write artifacts with it,
    and to stop and ask if it cannot find the skill.
-3. For the `link-issue` action: `openspec-issue-link` on the agent's `PATH` (see below).
+3. For the `link-issue` action: `openspec-issue-link` on the agent's `PATH`, and the issue field ID
+   in the project (see below).
 
 ### Link it to a project
 
@@ -47,57 +46,23 @@ agent reads it twice.
 
 ## openspec-issue-link
 
-The tool keeps two records in step:
+The preset's `link-issue` action runs `openspec-issue-link`, which ships in the
+[spec-ids](https://github.com/cairn-proofs/spec-ids) package from release v0.3.0.
 
-1. The GitHub issue field "Openspec change" on the issue holds the change name.
-2. The `x-github-issue` key in `openspec/changes/<change>/.openspec.yaml` holds the issue as
-   `"owner/repo#number"`.
+1. Install the package. The spec-ids README gives the
+   [npm and mise install lines](https://github.com/cairn-proofs/spec-ids#install).
+2. Set the ID of your organization's issue field in the project's `openspec/config.yaml`:
 
-### Install
+   ```yaml
+   x-github-issue-field: 51495396
+   ```
 
-The tool needs Node 24.2 or later. Run this once:
+   `51495396` is the "Openspec change" issue field of the cairn-proofs organization. In another
+   organization, create a text issue field and use its ID.
 
-```sh
-cd tools/openspec-issue-link
-npm ci
-```
-
-Then put `tools/openspec-issue-link/bin` on your `PATH`. The launcher `bin/openspec-issue-link` runs
-from any directory and uses the dependencies that sit next to it. The tool also calls `openspec` to
-find the project root, so `openspec` must be on the `PATH` too.
-
-### Use
-
-An `<issue>` is a number, `owner/repo#number` or an issue URL. A bare number belongs to `--repo`, or
-to the repository of the checkout's `origin` remote.
-
-```sh
-openspec-issue-link set 123 add-element-validation    # record the link in both places
-openspec-issue-link get 123                           # issue -> change name (GitHub field)
-openspec-issue-link issue add-element-validation      # change -> issue (local file)
-openspec-issue-link sync --issue 123                  # fill the file from the field
-openspec-issue-link sync --change add-element-validation   # fill the field from the file
-```
-
-`set` overwrites. `sync` fills only the missing record and stops with an error when the two records
-differ. Other options: `--repo owner/name`, `--root dir`, `--no-file` (for `set`) and
-`--field-id n`.
-
-### GitHub token and issue field
-
-1. The token comes from `GH_TOKEN`, then `GITHUB_TOKEN`, then `gh auth token`. It needs push
-   access to the repository.
-2. The default field id, `51495396`, is the "Openspec change" issue field of the cairn-proofs
-   organization. To use the tool in another organization, create a text issue field there and
-   pass its id with `--field-id`.
-
-### Develop
-
-```sh
-cd tools/openspec-issue-link
-npm ci
-npm run check    # type check and tests; the tests use fakes and make no network calls
-```
+The spec-ids README describes the
+[commands and the GitHub token](https://github.com/cairn-proofs/spec-ids#openspec-issue-link). The
+token needs push access to the repository.
 
 ## License
 
