@@ -1,7 +1,7 @@
-# The shared OpenSpec setup of the cairn-proofs projects that use the spec-driven schema.
+# The shared OpenSpec setup of the cairn-proofs projects. It uses the schema in schemas/cairn-spec-driven/.
 # A project adds its own context, rules and operations after these. Rules that name a
 # project's own checker, store or workflow belong in that project's config.yaml.
-schema: spec-driven
+schema: cairn-spec-driven
 context: |
   Write all artifacts using the `/asd-ste100` skill. If you can't find it, stop and ask.
   Add line breaks to Markdown at 100 columns. It's ok for links, tables, etc. to extend beyond 100.
@@ -17,10 +17,8 @@ context: |
    not an extension: if leaving it out would make the deliverable broken or useless, include it and
    say so.
   Discussion during exploration may raise questions or considerations that are ruled out. Do not
-   include those in the artifacts. Future readers will not understand answers to questions that were
-   never asked.
-  Always propose, spec, and design the smallest, simplest change that is a durable solution to the
-   problem at hand.
+   include those in the artifacts, except as an alternative to a decision in the design. Future
+   readers will not understand answers to questions that were never asked.
   When it seems like a requirement or scenario needs an extension or exception, first ask if the
    problem is better solved by eliminating the requirement or scenario.
   User time and tokens are constrained resources. Do not waste them on trivial matters. If you're
@@ -30,12 +28,22 @@ context: |
   If `spec-ids` is not available, or a `spec-ids` command fails in a way that a change to the specs
    does not fix, stop and report the error. Never choose an identifier or edit
    `openspec/spec-ids.yaml` by hand.
+  ## Tenets
+
+  The cairn-proofs projects share these tenets. They act as tie-breakers and decision aids. The
+  tenets are not ordered.
+
+  1. **Smallest durable change.** Prefer the smallest, simplest change that is a durable solution.
+  2. **Close gaps now.** When upstream has a defect or inconsistency, close the gap by the
+     standard's intent, then report it upstream. Don't wait for upstream to respond or to update
+     the standard.
+  3. **Proof.** Security compliance is about proof. Prove what we can formally, and generate from
+     the proven source. Ship only what a consumer can verify cryptographically. Where we can't
+     prove something yet, build it so we can prove it later.
 rules:
   specs:
     - >-
       Place new requirements to minimize inter-spec dependencies when practical and appropriate.
-    - >-
-      Requirements MUST be 500 chars or less.
     - >-
       Historical narration, temporal tags and statements of what changed relative to previous
       requirements are prohibited in specs. You MUST NOT introduce such language. You MUST replace
@@ -70,6 +78,12 @@ rules:
       above it for the condition. `spec-ids check` verifies the citations on the main specs. A
       delta does not get this check, because its order is fixed at the sync. The sync can move a
       requirement to meet the rule.
+  design:
+    - >-
+      Record a decision only when at least one other reasonable option exists, and name that option
+      and why you rejected it. Put a change that follows directly from the issue, a spec or a
+      project rule, such as a wording edit, a version bump or a documentation update, in `tasks.md`
+      only.
 operations:
   archive:
     guidance:

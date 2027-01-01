@@ -4,17 +4,19 @@ Shared [OpenSpec](https://github.com/Fission-AI/OpenSpec) setup for the cairn-pr
 
 1. `presets/cairn-spec-driven.yaml` is an OpenSpec preset. It holds the context, the spec rules,
    the archive guidance and the lifecycle action that the cairn-proofs projects share.
+2. `schemas/cairn-spec-driven/` is the OpenSpec schema that the preset selects.
 
-The files in `presets/` are copied here from a source repository. A change made only here can be
+The files in `presets/` and `schemas/` are copied here from a source repository. A change made only here can be
 overwritten by the next copy.
 
 ## The preset
 
-`cairn-spec-driven` builds on the `spec-driven` schema. A project that links it gets:
+`cairn-spec-driven` uses the schema of the same name, a copy of the OpenSpec 2.4.1 `spec-driven`
+schema with instructions and templates that agree with the preset. A project that links it gets:
 
 1. A shared `context` for every artifact: writing style, Markdown line width, list style, and rules
-   for decisions and scope.
-2. Rules for spec artifacts, such as requirement identifiers and heading anchors.
+   for decisions and scope, and the tenets that the cairn-proofs projects share.
+2. Rules for spec and design artifacts, such as requirement identifiers and heading anchors.
 3. Guidance for the archive operation.
 4. A `link-issue` lifecycle action. When you name a GitHub issue while creating a change, the agent
    runs `openspec-issue-link set <issue> <change>`.
@@ -66,4 +68,6 @@ token needs push access to the repository.
 
 ## License
 
-Apache License 2.0. See [LICENSE](LICENSE).
+Apache License 2.0. See [LICENSE](LICENSE). The schema in `schemas/cairn-spec-driven/` is derived
+from OpenSpec and keeps its MIT license. See
+[schemas/cairn-spec-driven/LICENSE](schemas/cairn-spec-driven/LICENSE).
